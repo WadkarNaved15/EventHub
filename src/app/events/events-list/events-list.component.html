@@ -1,0 +1,32 @@
+<div class="events-container">
+  <h1>Upcoming Events</h1>
+  
+  <div class="filters">
+    <input 
+      type="text" 
+      [(ngModel)]="searchTerm" 
+      (ngModelChange)="onSearchChange()"
+      placeholder="Search events..."
+      class="search-input"
+    >
+    
+    <select 
+      [(ngModel)]="selectedCategory" 
+      (ngModelChange)="onCategoryChange()"
+      class="category-select"
+    >
+      <option value="">All Categories</option>
+      <option *ngFor="let category of categories" [value]="category">
+        {{category}}
+      </option>
+    </select>
+  </div>
+
+  <div class="events-list">
+    <EventHub-event-card 
+      *ngFor="let event of filteredEvents" 
+      [event]="event"
+      [showSummary]="true"
+    ></EventHub-event-card>
+  </div>
+</div>

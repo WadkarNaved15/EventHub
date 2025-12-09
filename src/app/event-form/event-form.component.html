@@ -1,0 +1,123 @@
+<form [formGroup]="eventForm" (ngSubmit)="onSubmit()" class="event-form">
+  <h2>Create New Event</h2>
+
+  <div class="form-group">
+    <label for="title">Event Name</label>
+    <input id="title" type="text" formControlName="title" placeholder="Enter event title">
+    <div *ngIf="eventForm.get('title')?.invalid && (eventForm.get('title')?.dirty || eventForm.get('title')?.touched)" class="error-message">
+      <div *ngIf="eventForm.get('title')?.errors?.['required']">Title is required.</div>
+      <div *ngIf="eventForm.get('title')?.errors?.['minlength']">Title must be at least 3 characters long.</div>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="description">Description</label>
+    <textarea id="description" formControlName="description" placeholder="Enter event description" rows="4"></textarea>
+    <div *ngIf="eventForm.get('description')?.invalid && (eventForm.get('description')?.dirty || eventForm.get('description')?.touched)" class="error-message">
+      <div *ngIf="eventForm.get('description')?.errors?.['required']">Description is required.</div>
+      <div *ngIf="eventForm.get('description')?.errors?.['minlength']">Description must be at least 10 characters long.</div>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="category">Event Category</label>
+    <select id="category" formControlName="category">
+      <option value="">Select a category</option>
+      <option *ngFor="let category of categories" [value]="category.id">
+        {{ category.name }}
+        - {{ category.description }}
+      </option>
+    </select>
+    <div *ngIf="eventForm.get('category')?.invalid && (eventForm.get('category')?.dirty || eventForm.get('category')?.touched)" class="error-message">
+      <div *ngIf="eventForm.get('category')?.errors?.['required']">Category is required.</div>
+    </div>
+  </div>
+  
+
+  <div class="form-row">
+    <div class="form-group">
+      <label for="date">Date</label>
+      <input id="date" type="date" formControlName="date">
+      <div *ngIf="eventForm.get('date')?.invalid && (eventForm.get('date')?.dirty || eventForm.get('date')?.touched)" class="error-message">
+        <div *ngIf="eventForm.get('date')?.errors?.['required']">Date is required.</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="time">Time</label>
+      <input id="time" type="time" formControlName="time">
+      <div *ngIf="eventForm.get('time')?.invalid && (eventForm.get('time')?.dirty || eventForm.get('time')?.touched)" class="error-message">
+        <div *ngIf="eventForm.get('time')?.errors?.['required']">Time is required.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="venue">Venue</label>
+    <input id="venue" type="text" formControlName="venue" placeholder="Enter venue name">
+    <div *ngIf="eventForm.get('venue')?.invalid && (eventForm.get('venue')?.dirty || eventForm.get('venue')?.touched)" class="error-message">
+      <div *ngIf="eventForm.get('venue')?.errors?.['required']">Venue is required.</div>
+    </div>
+  </div>
+  <mat-form-field appearance="fill" class="performers-input">
+    <mat-label>Performers</mat-label>
+    <mat-chip-grid #chipGrid aria-label="Performer selection">
+      <mat-chip *ngFor="let performer of selectedPerformers" (removed)="removePerformer(performer)">
+        {{performer.stage_name}}
+        <button matChipRemove [attr.aria-label]="'remove ' + performer">
+          <mat-icon>cancel</mat-icon>
+        </button>
+      </mat-chip>
+    </mat-chip-grid>
+    <input
+      placeholder="New performer..."
+      #performerInput
+      [formControl]="performerCtrl"
+      [matChipInputFor]="chipGrid"
+      [matAutocomplete]="auto"
+      [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+      (matChipInputTokenEnd)="addPerformer($event)"
+    />
+    <mat-autocomplete #auto="matAutocomplete" (optionSelected)="selectPerformer($event)">
+      <mat-option *ngFor="let performer of filteredPerformers | async" [value]="{
+        performer_id: performer.performer_id,
+        stage_name: performer.stage_name }">
+        {{performer.stage_name}}
+      </mat-option>
+    </mat-autocomplete>
+    <mat-error *ngIf="performerCtrl.hasError('required') && performerCtrl.touched">
+      At least one performer is required.
+    </mat-error>
+  </mat-form-field>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label for="ticketPrice">Ticket Price</label>
+      <input id="ticketPrice" type="number" formControlName="ticketPrice" min="0" step="0.01">
+      <div *ngIf="eventForm.get('ticketPrice')?.invalid && (eventForm.get('ticketPrice')?.dirty || eventForm.get('ticketPrice')?.touched)" class="error-message">
+        <div *ngIf="eventForm.get('ticketPrice')?.errors?.['required']">Ticket price is required.</div>
+        <div *ngIf="eventForm.get('ticketPrice')?.errors?.['min']">Ticket price must be 0 or greater.</div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="capacity">Capacity</label>
+      <input id="capacity" type="number" formControlName="capacity" min="1">
+      <div *ngIf="eventForm.get('capacity')?.invalid && (eventForm.get('capacity')?.dirty || eventForm.get('capacity')?.touched)" class="error-message">
+        <div *ngIf="eventForm.get('capacity')?.errors?.['required']">Capacity is required.</div>
+        <div *ngIf="eventForm.get('capacity')?.errors?.['min']">Capacity must be at least 1.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label for="imageUrl">Event Image URL</label>
+    <input id="imageUrl" type="url" formControlName="imageUrl" placeholder="Enter image URL">
+    <div *ngIf="eventForm.get('imageUrl')?.invalid && (eventForm.get('imageUrl')?.dirty || eventForm.get('imageUrl')?.touched)" class="error-message">
+      <div *ngIf="eventForm.get('imageUrl')?.errors?.['required']">Image URL is required.</div>
+    </div>
+  </div>
+
+  <button type="submit" [disabled]="eventForm.invalid">Create Event</button>
+</form>
+

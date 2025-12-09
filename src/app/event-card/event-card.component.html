@@ -1,0 +1,14 @@
+<div class="event-card">
+    <img [src]="event.image" [alt]="event.name" class="event-image">
+    <div class="event-details">
+      <h2>{{event.name}}</h2>
+      <p class="event-date-time">
+        <strong>Date:</strong> {{event.date | date:'mediumDate'}} at {{event.time}}
+      </p>
+      <p class="event-location"><strong>Location:</strong> {{event.location}}</p>
+      <p class="event-category"><strong>Category:</strong> {{event.category}}</p>
+      <p *ngIf="showSummary" class="event-summary">{{event.summary}}</p>
+      <button class="view-details-btn">View Details</button>
+    </div>
+  </div>
+  

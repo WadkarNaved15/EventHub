@@ -1,0 +1,34 @@
+<div class="event-detail-container">
+    <div class="event-image">
+      <img [src]="event?.image" [alt]="event?.name">
+    </div>
+    <div class="event-info">
+      <h1>{{ event?.name }}</h1>
+      <div class="event-meta">
+        <p><i class="fas fa-calendar"></i> {{ event?.date | date:'fullDate' }}</p>
+        <p><i class="fas fa-clock"></i> {{ event?.time }}</p>
+        <p><i class="fas fa-map-marker-alt"></i> {{ event?.location }}</p>
+      </div>
+      <p class="event-description">{{ event?.description }}</p>
+      <div class="event-actions">
+        <div class="price-info">
+          <p class="price">{{ event?.price | currency }}</p>
+          <p *ngIf="event?.availableTickets" class="availability">Tickets Avaialble </p>
+        </div>
+        <div class="booking-section">
+          <div class="ticket-quantity">
+            <button (click)="decrementTickets()" [disabled]="ticketQuantity === 1">-</button>
+            <span>{{ ticketQuantity }}</span>
+            <button (click)="incrementTickets()" [disabled]="ticketQuantity === event?.availableTicketsCount">+</button>
+          </div>
+          <button class="book-button" (click)="bookTickets()" [disabled]="event?.availableTicketsCount === 0">
+            Book Now
+          </button>
+        </div>
+        <button class="bookmark-button" (click)="toggleBookmark()">
+          <i class="fas" [ngClass]="{'fa-bookmark': isBookmarked, 'fa-bookmark-o': !isBookmarked}"></i>
+          {{ isBookmarked ? 'Bookmarked' : 'Bookmark' }}
+        </button>
+      </div>
+    </div>
+  </div>

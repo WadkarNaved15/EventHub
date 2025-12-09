@@ -1,0 +1,68 @@
+<div class="performer-request-form">
+    <h2>Request to Become a Performer</h2>
+    <form [formGroup]="performerRequestForm" (ngSubmit)="onSubmit()">
+      
+      <!-- Stage Name -->
+      <div class="form-group">
+        <label for="stageName">Stage Name <span class="required">*</span></label>
+        <input type="text" id="stageName" formControlName="stageName" required>
+        <div *ngIf="performerRequestForm.get('stageName')?.invalid && performerRequestForm.get('stageName')?.touched" class="error-message">
+          Stage name is required.
+        </div>
+      </div>
+  
+      <!-- Genre -->
+      <div class="form-group">
+        <label for="genre">Genre <span class="required">*</span></label>
+        <input type="text" id="genre" formControlName="genre" required>
+        <div *ngIf="performerRequestForm.get('genre')?.invalid && performerRequestForm.get('genre')?.touched" class="error-message">
+          Genre is required.
+        </div>
+      </div>
+  
+      <!-- Bio -->
+      <div class="form-group">
+        <label for="bio">Bio <span class="required">*</span></label>
+        <textarea id="bio" formControlName="bio" required maxlength="1000"></textarea>
+        <div *ngIf="performerRequestForm.get('bio')?.invalid && performerRequestForm.get('bio')?.touched" class="error-message">
+          Bio is required and must be less than 1000 characters.
+        </div>
+      </div>
+  
+      <!-- Social Media Links -->
+      <div formArrayName="socialMediaLinks">
+        <div *ngFor="let link of socialMediaLinks.controls; let i = index">
+          <input type="text" [formControlName]="i" placeholder="Enter social media link" />
+          <button type="button" (click)="removeSocialMediaLink(i)">Remove</button>
+        </div>
+        <button type="button" (click)="addSocialMediaLink()">Add Social Media Link</button>      
+        <div *ngIf="performerRequestForm.get('socialMediaLinks')?.invalid && performerRequestForm.get('socialMediaLinks')?.touched" class="error-message">
+          Please provide valid social media links (optional).
+        </div>
+      </div>
+  
+      <!-- Experience -->
+      <div class="form-group">
+        <label for="experience">Experience <span class="required">*</span></label>
+        <textarea id="experience" formControlName="experience" required></textarea>
+        <div *ngIf="performerRequestForm.get('experience')?.invalid && performerRequestForm.get('experience')?.touched" class="error-message">
+          Experience is required.
+        </div>
+      </div>
+  
+      <!-- Performance History -->
+      <div class="form-group">
+        <label for="performanceHistory">Performance History</label>
+        <textarea id="performanceHistory" formControlName="performanceHistory"></textarea>
+        <div *ngIf="performerRequestForm.get('performanceHistory')?.invalid && performerRequestForm.get('performanceHistory')?.touched" class="error-message">
+          Performance history (optional).
+        </div>
+      </div>
+  
+      <button type="submit" [disabled]="performerRequestForm.invalid">Submit Request</button>
+    </form>
+    <p class="back-link">
+      <a href="javascript:void(0)" (click)="closeRequestForm()">Back to Login</a>
+    </p>
+  </div>
+  

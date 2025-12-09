@@ -1,0 +1,33 @@
+<header>
+    <nav>
+      <div class="logo">EventHub</div>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Events</a></li>
+        <li><a href="#">Create Event</a></li>
+        <li><a href="#">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+  
+  <main>
+    <section class="hero">
+      <h1>Discover Amazing Events</h1>
+      <p>Find and create unforgettable experiences with EventHub</p>
+      <button (click)="navigateToEvents()">Explore Events</button>
+    </section>
+  
+    <section class="featured-events">
+      <h2>Featured Events</h2>
+      <div class="event-list">
+        <EventHub-event-card 
+          *ngFor="let event of featuredEvents" 
+          [event]="event"
+        ></EventHub-event-card>
+      </div>
+    </section>
+  </main>
+  
+  <footer>
+    <p>&copy; 2023 EventHub. All rights reserved.</p>
+  </footer>

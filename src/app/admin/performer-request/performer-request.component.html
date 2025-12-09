@@ -1,0 +1,93 @@
+<div class="admin-container">
+    <h1>Performer Requests</h1>
+    
+    <div class="filters">
+      <div class="search-box">
+        <input type="text" [(ngModel)]="searchTerm" (input)="applyFilters()" placeholder="Search by name or genre">
+      </div>
+      <div class="status-filter">
+        <label for="statusFilter">Filter by status:</label>
+        <select id="statusFilter" [(ngModel)]="statusFilter" (change)="applyFilters()">
+          <option value="all">All</option>
+          <option value="pending">Pending</option>
+          <option value="accepted">Accepted</option>
+          <option value="rejected">Rejected</option>
+        </select>
+      </div>
+    </div>
+  
+    <table class="performer-table">
+      <thead>
+        <tr>
+          <th>Stage Name</th>
+          <th>Genre</th>
+          <th>Experience</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let performer of filteredPerformers">
+          <td>{{ performer.stage_name }}</td>
+          <td>{{ performer.genre }}</td>
+          <td>{{ performer.experience }}</td>
+          <td>
+            <span class="status-badge" [ngClass]="performer.request_status">
+              {{ performer.request_status | titlecase }}
+            </span>
+          </td>
+          <td>
+            <button *ngIf="performer.request_status === 'pending'" (click)="acceptRequest(performer)" class="accept-btn">Accept</button>
+            <button *ngIf="performer.request_status === 'pending'" (click)="showRejectionForm(performer)" class="reject-btn">Reject</button>
+            <button (click)="viewDetails(performer)" class="view-btn">View Details</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  
+    <div *ngIf="selectedPerformer" class="modal">
+      <div class="modal-content">
+        <h2>{{ selectedPerformer.request_status === 'pending' ? 'Performer Request Details' : 'Performer Details' }}</h2>
+        <div class="performer-details">
+          <p><strong>Stage Name:</strong> {{ selectedPerformer.stage_name }}</p>
+          <p><strong>Genre:</strong> {{ selectedPerformer.genre }}</p>
+          <p><strong>Bio:</strong> {{ selectedPerformer.bio }}</p>
+          <p><strong>Experience:</strong> {{ selectedPerformer.experience }}</p>
+          <p><strong>Performance History:</strong> {{ selectedPerformer.performance_history }}</p>
+          <p><strong>Social Media:</strong></p>
+          <ul>
+            <li *ngFor="let link of selectedPerformer.social_media_links">
+              <a [href]="link" target="_blank">{{ link }}</a>
+            </li>
+          </ul>
+          <p><strong>Request Status:</strong> {{ selectedPerformer.request_status | titlecase }}</p>
+          <p *ngIf="selectedPerformer.rejection_reason"><strong>Rejection Reason:</strong> {{ selectedPerformer.rejection_reason }}</p>
+          <p><strong>Created At:</strong> {{ selectedPerformer.created_at | date:'medium' }}</p>
+          <p *ngIf="selectedPerformer.updated_at"><strong>Last Updated:</strong> {{ selectedPerformer.updated_at | date:'medium' }}</p>
+        </div>
+          <h3>User Information</h3>
+        <div class="user-details">
+          <div *ngIf="selectedUser; else loadingUser">
+            <p><strong>Username:</strong> {{ selectedUser.username }}</p>
+            <p><strong>Email:</strong> {{ selectedUser.email }}</p>
+          </div>
+          <ng-template #loadingUser>
+            <p>Loading user information...</p>
+          </ng-template>
+        </div>
+        <form *ngIf="selectedPerformer.request_status === 'pending'" [formGroup]="rejectionForm" (ngSubmit)="rejectRequest()">
+          <div class="form-group">
+            <label for="rejectionReason">Rejection Reason:</label>
+            <textarea id="rejectionReason" formControlName="rejectionReason" rows="3" required></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit" [disabled]="rejectionForm.invalid">Confirm Rejection</button>
+            <button type="button" (click)="closeModal()">Cancel</button>
+          </div>
+        </form>
+        <div *ngIf="selectedPerformer.request_status !== 'pending'" class="form-actions">
+          <button type="button" (click)="closeModal()">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>

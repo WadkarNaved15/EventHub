@@ -1,0 +1,211 @@
+.user-profile {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+  
+  .user-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+  }
+  
+  .user-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 20px;
+  }
+  
+  .user-info h1 {
+    margin: 0;
+    color: #333;
+  }
+  
+  .user-info p {
+    margin: 5px 0 0;
+    color: #666;
+  }
+  
+  .edit-profile-btn {
+    margin-top: 10px;
+    padding: 5px 10px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  
+  .edit-profile-form {
+    background-color: #f0f0f0;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+  }
+  
+  .edit-profile-form h2 {
+    margin-top: 0;
+  }
+  
+  .edit-profile-form div {
+    margin-bottom: 10px;
+  }
+  
+  .edit-profile-form label {
+    display: block;
+    margin-bottom: 5px;
+  }
+  
+  .edit-profile-form input {
+    width: 100%;
+    padding: 5px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+  }
+  
+  .edit-profile-form button {
+    margin-right: 10px;
+    padding: 5px 10px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  
+  .event-tabs {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+  }
+  
+  .event-tabs button {
+    padding: 10px 20px;
+    font-size: 16px;
+    background-color: #f0f0f0;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  .event-tabs button.active {
+    background-color: #007bff;
+    color: white;
+  }
+  
+  .events-list h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+  }
+  
+  .events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+  }
+  
+  .event-card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+  }
+  
+  .event-card:hover {
+    transform: translateY(-5px);
+  }
+  
+  .event-image {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+  }
+  
+  .event-details {
+    padding: 15px;
+  }
+  
+  .event-details h3 {
+    margin: 0 0 10px;
+    color: #333;
+  }
+  
+  .event-details p {
+    margin: 5px 0;
+    color: #666;
+  }
+  
+  .view-details-btn, .cancel-booking-btn {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  .view-details-btn:hover, .cancel-booking-btn:hover {
+    background-color: #0056b3;
+  }
+  
+  .cancel-booking-btn {
+    background-color: #dc3545;
+  }
+  
+  .cancel-booking-btn:hover {
+    background-color: #c82333;
+  }
+  
+  .review-form {
+    margin-top: 10px;
+  }
+  
+  .review-form select, .review-form textarea {
+    width: 100%;
+    margin-bottom: 10px;
+    padding: 5px;
+  }
+  
+  .review-form button {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  
+  .review {
+    margin-top: 10px;
+    background-color: #f8f9fa;
+    padding: 10px;
+    border-radius: 4px;
+  }
+  
+  @media (max-width: 768px) {
+    .user-header {
+      flex-direction: column;
+      text-align: center;
+    }
+  
+    .user-avatar {
+      margin-right: 0;
+      margin-bottom: 10px;
+    }
+  
+    .event-tabs {
+      flex-direction: column;
+    }
+  
+    .event-tabs button {
+      width: 100%;
+      margin-bottom: 10px;
+    }
+  }

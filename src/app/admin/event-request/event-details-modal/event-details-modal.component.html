@@ -1,0 +1,22 @@
+<h2 mat-dialog-title>Event Details</h2>
+<mat-dialog-content>
+  <p><strong>Title:</strong> {{ data.event.title }}</p>
+  <p><strong>Date:</strong> {{ data.event.date | date:'fullDate' }}</p>
+  <p><strong>Time:</strong> {{ data.event.time }}</p>
+  <p><strong>Venue:</strong> {{ data.event.venue }}</p>
+  <p><strong>Status:</strong> 
+    <span class="status-badge" [ngClass]="data.event.status">
+      {{ data.event.status | titlecase }}
+    </span>
+  </p>
+  <p><strong>Description:</strong> {{ data.event.description }}</p>
+  <p><strong>Category:</strong> {{ data.event.category }}</p>
+  <p><strong>Ticket Price:</strong> {{ data.event.ticketPrice | currency }}</p>
+  <p><strong>Capacity:</strong> {{ data.event.capacity }}</p>
+  <p><strong>Organizer:</strong> {{ data.event.organizer }}</p>
+  <p><strong>Performers:</strong> {{ data.event.performers.join(', ') }}</p>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onClose()">Close</button>
+</mat-dialog-actions>
+

@@ -1,0 +1,32 @@
+<div class="auth-container">
+    <div *ngIf="!showPerformerUpgrade && !showForgotPassword" class="auth-form">
+      <h2>{{ showLogin ? 'Login' : 'Register' }}</h2>
+      
+      <EventHub-auth-login [showLogin]="showLogin"></EventHub-auth-login>
+  
+      <EventHub-auth-register [showLogin]="showLogin"></EventHub-auth-register>
+  
+      <p>{{ showLogin ? 'Don\'t have an account?' : 'Already have an account?' }}
+        <a href="javascript:void(0)" (click)="toggleForm()">{{ showLogin ? 'Register' : 'Login' }}</a>
+      </p>
+      <p *ngIf="showLogin">
+        <a href="javascript:void(0)" (click)="toggleForgotPassword()">Forgot Password?</a>
+      </p>
+      <p *ngIf="showLogin">
+        <a href="javascript:void(0)" (click)="showUpgradeForm()">Upgrade to Performer</a>
+      </p>
+    </div>
+  
+    <div *ngIf="showPerformerUpgrade" class="auth-form">
+      <EventHub-auth-performer [showLogin]="showLogin" [showPerformerUpgrade]="showPerformerUpgrade" (updateShowLogin)="showLogin = $event" (updatePerformerUpgradeForm)="showPerformerUpgrade = $event"></EventHub-auth-performer>
+    </div>
+  
+    <div *ngIf="showForgotPassword" class="auth-form">
+      <EventHub-auth-forgot-password
+        [showLogin]="showLogin"
+        [showForgotPassword]="showForgotPassword"
+        (updateShowLogin)="showLogin = $event"
+        (updateShowForgotPassword)="showForgotPassword = $event">
+      </EventHub-auth-forgot-password>
+    </div>
+    

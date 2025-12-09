@@ -1,0 +1,42 @@
+<div class="event-requests-container">
+    <h1>Event Requests</h1>
+    <table mat-table [dataSource]="events" class="mat-elevation-z8">
+      <ng-container matColumnDef="title">
+        <th mat-header-cell *matHeaderCellDef> Title </th>
+        <td mat-cell *matCellDef="let event"> {{event.title}} </td>
+      </ng-container>
+  
+      <ng-container matColumnDef="date">
+        <th mat-header-cell *matHeaderCellDef> Date </th>
+        <td mat-cell *matCellDef="let event"> {{event.date | date:'shortDate'}} </td>
+      </ng-container>
+  
+      <ng-container matColumnDef="time">
+        <th mat-header-cell *matHeaderCellDef> Time </th>
+        <td mat-cell *matCellDef="let event"> {{event.time}} </td>
+      </ng-container>
+  
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef> Status </th>
+        <td mat-cell *matCellDef="let event"> 
+          <span class="status-badge" [ngClass]="event.status">
+            {{event.status | titlecase}}
+          </span>
+        </td>
+      </ng-container>
+  
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef> Actions </th>
+        <td mat-cell *matCellDef="let event">
+          <button mat-button color="primary" (click)="viewDetails(event)">View Details</button>
+          <button mat-button color="accent" *ngIf="event.status === 'pending'" (click)="approveEvent(event.id)">Approve</button>
+          <button mat-button color="warn" *ngIf="event.status === 'pending'" (click)="rejectEvent(event.id)">Reject</button>
+        </td>
+      </ng-container>
+  
+      <tr mat-header-row *matHeaderRowDef="['title', 'date', 'time', 'status', 'actions']"></tr>
+      <tr mat-row *matRowDef="let row; columns: ['title', 'date', 'time', 'status', 'actions'];"></tr>
+    </table>
+  </div>
+  
+  
